@@ -535,6 +535,8 @@
         <tbody>
           <tr style="border-top:1px solid var(--border);"><td style="padding:10px 16px;">Wieliczka Salt Mine (Tourist Route)</td><td style="padding:10px 16px;">143 PLN</td></tr>
           <tr style="border-top:1px solid var(--border);"><td style="padding:10px 16px;">Wawel Royal Chambers</td><td style="padding:10px 16px;">47 PLN</td></tr>
+          <tr style="border-top:1px solid var(--border);"><td style="padding:10px 16px;">Wawel Armoury &amp; Crown Treasury</td><td style="padding:10px 16px;">35 PLN</td></tr>
+          <tr style="border-top:1px solid var(--border);"><td style="padding:10px 16px;">Old Town road train</td><td style="padding:10px 16px;">price varies, ask operator</td></tr>
           <tr style="border-top:1px solid var(--border);"><td style="padding:10px 16px;">Schindler's Factory Museum</td><td style="padding:10px 16px;">~60 PLN</td></tr>
           <tr style="border-top:1px solid var(--border);"><td style="padding:10px 16px;">Rynek Underground Museum</td><td style="padding:10px 16px;">36 PLN</td></tr>
           <tr style="border-top:1px solid var(--border);"><td style="padding:10px 16px;">Kraków Zoo</td><td style="padding:10px 16px;">~20 PLN</td></tr>
@@ -622,6 +624,20 @@
       </div>
 
       <div class="activity-card" data-tags="outdoor kids">
+        <div class="activity-emoji">🚂</div>
+        <div class="activity-body">
+          <div class="activity-name">Old Town Road Train</div>
+          <div class="activity-polish">Kolejka Turystyczna</div>
+          <div class="activity-desc">A rubber-tyred trolley built to look like a little train — not a real railway, but your toddler won't care. Loops from the Market Square area through the Old Town, down to Wawel Castle, and back, about 20 minutes total. Zero walking required, which makes it a good pressure-release valve on a day when legs (or patience) are running out.</div>
+          <div class="activity-meta">
+            <span class="tag kids">👶 Sit down, zero walking</span>
+            <span class="tag outdoor">Outdoor</span>
+          </div>
+          <div style="margin-top:8px;"><span class="activity-info">📍 Boards near the Cloth Hall/Rynek · Privately run, cash likely · Price varies by operator — ask before boarding</span></div>
+        </div>
+      </div>
+
+      <div class="activity-card" data-tags="outdoor kids">
         <div class="activity-emoji">🐉</div>
         <div class="activity-body">
           <div class="activity-name">Wawel Castle & The Dragon</div>
@@ -637,6 +653,24 @@
             <span class="activity-price">Courtyard free · Dragon's Den ~9 PLN/person</span>
           </div>
           <div class="activity-warn" style="margin-top:4px;">⚠ 135 steep spiral steps into the cave — stroller stays at the top. Carry the little one or use a carrier.</div>
+        </div>
+      </div>
+
+      <div class="activity-card" data-tags="indoor kids">
+        <div class="activity-emoji">⚔️</div>
+        <div class="activity-body">
+          <div class="activity-name">Wawel Armoury &amp; Crown Treasury</div>
+          <div class="activity-polish">Zbrojownia i Skarbiec Koronny</div>
+          <div class="activity-desc">Real swords, real armour — this is the closest thing to a knights' exhibit in Kraków. The Armoury has winged hussar armour, medieval swords, and cannons; the adjoining Crown Treasury holds the Szczerbiec, Poland's coronation sword. A separate ticket from the Royal Chambers, inside Wawel Castle. Compact enough to hold a 3.5-year-old's attention without dragging — 30–45 minutes is plenty.</div>
+          <div class="activity-meta">
+            <span class="tag indoor">Indoor</span>
+            <span class="tag kids">👶 Swords &amp; armour</span>
+            <span class="tag book">📲 Book ahead in summer</span>
+          </div>
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <span class="activity-info">📍 Inside Wawel Castle grounds · bilety.wawel.krakow.pl</span>
+            <span class="activity-price">Regular 35 PLN · Reduced 25 PLN · Mon: limited free tickets, gone by ~10:00</span>
+          </div>
         </div>
       </div>
 
@@ -758,10 +792,11 @@
         <div class="activity-body">
           <div class="activity-name">Florian's Gate & the Barbican</div>
           <div class="activity-polish">Brama Floriańska · Barbakan</div>
-          <div class="activity-desc">Walk through the only surviving medieval city gate — thick walls, arrow slits, and a dark stone passage your toddler will love charging through. Just outside stands the Barbican, a circular Gothic fortress (one of only three left in Europe) bristling with turrets. You can walk the short connecting wall between them. The whole thing takes about 30 minutes and is completely accessible with a stroller. A great intro to medieval Kraków.</div>
+          <div class="activity-desc">Walk through the only surviving medieval city gate — thick walls, arrow slits, and a dark stone passage your toddler will love charging through. Just outside stands the Barbican, a circular Gothic fortress (one of only three left in Europe) bristling with turrets. You can walk the short connecting wall between them. The whole thing takes about 30 minutes and is completely accessible with a stroller. A great intro to medieval Kraków — and in summer, the Barbican sometimes hosts knight tournaments right on its grounds: mock jousts and sword fights in full armour, courtly dances, the works. No fixed schedule we could confirm for your exact dates, so check the noticeboard at the Barbican entrance or Karnet Kraków's events calendar once you're there.</div>
           <div class="activity-meta">
             <span class="tag outdoor">Outdoor</span>
             <span class="tag kids">👶 Castle walls + dark passages</span>
+            <span class="tag highlight">⚔️ Possible knight tournament</span>
           </div>
           <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
             <span class="activity-info">📍 North end of Old Town · Floriańska St · 5 min walk from Market Square</span>
@@ -1463,9 +1498,9 @@
     const stayLayer     = L.layerGroup().addTo(krakowMap);
 
     // Sights
-    addPin(sightsLayer, 50.0617, 19.9373, '🏛', "Rynek Główny, Cloth Hall &amp; St. Mary's Basilica", "Old Town's central square — start here. Rynek Underground Museum is beneath the Cloth Hall.");
+    addPin(sightsLayer, 50.0617, 19.9373, '🏛', "Rynek Główny, Cloth Hall &amp; St. Mary's Basilica", "Old Town's central square — start here. Rynek Underground Museum is beneath the Cloth Hall. The Old Town road train boards near here too.");
     addPin(sightsLayer, 50.0650, 19.9387, '🏯', "Florian's Gate &amp; Barbican", "The surviving medieval gate and fortress, 5 min walk from the square.");
-    addPin(sightsLayer, 50.0544, 19.9354, '🐉', "Wawel Hill &amp; Dragon's Den", "Royal castle, courtyard, and the fire-breathing dragon statue.");
+    addPin(sightsLayer, 50.0544, 19.9354, '🐉', "Wawel Hill &amp; Dragon's Den", "Royal castle, courtyard, fire-breathing dragon statue, and the Armoury &amp; Crown Treasury (real swords and armour).");
     addPin(sightsLayer, 50.0613, 19.9337, '🎓', 'Collegium Maius', "Poland's oldest university building — clock figures perform on the hour.");
     addPin(sightsLayer, 50.0478, 19.9608, '🏭', "Schindler's Factory Museum", 'WWII history museum — best for adults during a nap.');
     addPin(sightsLayer, 50.0453, 19.9075, '⛰', 'Kościuszko Mound', 'Climb for a 360° panorama over the city.');
