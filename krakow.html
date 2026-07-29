@@ -6,6 +6,8 @@
   <title>Kraków Family Guide — July 2026</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
   <style>
     /* ─────────────────────────────────────────────────────────────────────────
        KRAKÓW — Royal Purple · Amber Gold · Forest Green
@@ -267,7 +269,7 @@
     </p>
     <div class="hero-meta">
       <span>Wed 29 Jul – Sun 2 Aug 2026 · 4 nights</span>
-      <span>SOF → KRK 11:45 · KRK → SOF 14:20</span>
+      <span>W6 4453 SOF→KRK 11:45 · W6 4454 KRK→SOF 14:20</span>
       <span>Adults × 2 · Toddler 3.5yo</span>
       <span>No car — on foot + tram + trains for day trips</span>
       <span>~25–29°C · Warm summer sun</span>
@@ -284,6 +286,7 @@
   <button class="tab-btn" id="tab-rainy" role="tab" aria-selected="false" aria-controls="panel-rainy" tabindex="-1" onclick="showTab('rainy')">🌧 Rainy Day</button>
   <button class="tab-btn" id="tab-food" role="tab" aria-selected="false" aria-controls="panel-food" tabindex="-1" onclick="showTab('food')">🥟 Food & Drink</button>
   <button class="tab-btn" id="tab-transport" role="tab" aria-selected="false" aria-controls="panel-transport" tabindex="-1" onclick="showTab('transport')">🚋 Getting Around</button>
+  <button class="tab-btn" id="tab-map" role="tab" aria-selected="false" aria-controls="panel-map" tabindex="-1" onclick="showTab('map')">🧭 Map</button>
 </div>
 
 <div class="main">
@@ -296,8 +299,38 @@
     <div class="tip-box amber" style="margin-bottom:24px;">
       <div class="tip-icon">🏨</div>
       <div class="tip-content">
-        <h4>Accommodation — not booked yet</h4>
-        <p>Once you book, drop the name, address, booking reference, phone number, and check-in/out times here so it's all in one place on the ground. A place in or right next to the Old Town (or a short walk into Kazimierz) means you can duck back for naps without a tram ride.</p>
+        <h4>Where you're staying</h4>
+        <p><strong>Metropolis Old Town Apartments</strong> — 40B Krowoderska, Old Town, 31-142 Kraków. This sits on the northern edge of the Old Town district, between the Planty/Kraków Główny area and Nowy Kleparz — roughly 15–18 min walk to Rynek Główny, and close enough to Kraków Główny station to make the airport train and any day trip (Wieliczka, Ojców) easy. Add the booking reference, phone number, and check-in/out times here once you have them.</p>
+      </div>
+    </div>
+
+    <p class="section-title" style="font-size:1.3rem;margin-top:8px;">Forecast — Checked 29 Jul (today)</p>
+    <p class="section-sub">This is today's actual forecast. It got hotter since the last check, not cooler — worth a final glance on your phone before heading out each morning.</p>
+    <div style="overflow-x:auto;margin-bottom:16px;">
+      <table style="width:100%;border-collapse:collapse;background:var(--white);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);border:1.5px solid var(--border);font-size:13px;">
+        <thead>
+          <tr style="background:var(--amber-pale);">
+            <th style="text-align:left;padding:10px 14px;color:var(--amber-deep);font-weight:700;">Day</th>
+            <th style="text-align:left;padding:10px 14px;color:var(--amber-deep);font-weight:700;">High / Low</th>
+            <th style="text-align:left;padding:10px 14px;color:var(--amber-deep);font-weight:700;">Conditions</th>
+            <th style="text-align:left;padding:10px 14px;color:var(--amber-deep);font-weight:700;">Rain chance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--border);"><td style="padding:9px 14px;">Wed 29 Jul (arrival)</td><td style="padding:9px 14px;">28° / 14°C</td><td style="padding:9px 14px;">Warmer, plenty of sun</td><td style="padding:9px 14px;">3%</td></tr>
+          <tr style="border-top:1px solid var(--border);background:#FFF3E0;"><td style="padding:9px 14px;">Thu 30 Jul</td><td style="padding:9px 14px;"><strong>33° / 17°C</strong></td><td style="padding:9px 14px;">Morning storm possible, then very hot</td><td style="padding:9px 14px;">55%</td></tr>
+          <tr style="border-top:1px solid var(--border);background:#FFD9C2;"><td style="padding:9px 14px;">Fri 31 Jul (zoo day)</td><td style="padding:9px 14px;"><strong>36° / 19°C</strong></td><td style="padding:9px 14px;">Very hot — official "dangerous for outdoor activity" flag</td><td style="padding:9px 14px;">1%</td></tr>
+          <tr style="border-top:1px solid var(--border);background:#FFF3E0;"><td style="padding:9px 14px;">Sat 1 Aug (day trip)</td><td style="padding:9px 14px;"><strong>34° / 18°C</strong></td><td style="padding:9px 14px;">Very hot, some cloud</td><td style="padding:9px 14px;">10%</td></tr>
+          <tr style="border-top:1px solid var(--border);"><td style="padding:9px 14px;">Sun 2 Aug (departure)</td><td style="padding:9px 14px;">30° / 19°C</td><td style="padding:9px 14px;">Cooler, afternoon storms likely</td><td style="padding:9px 14px;">65%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box" style="border-color:#d97840;background:#FFE0CC;margin-bottom:24px;">
+      <div class="tip-icon">🥵</div>
+      <div class="tip-content">
+        <h4>Friday is now flagged as dangerous heat — worth reconsidering the zoo</h4>
+        <p>36°C with AccuWeather's own "dangerous for outdoor activities" warning is a different situation than "hot but manageable." The zoo has little shade and a lot of walking between enclosures — with a 3.5-year-old, this is a real risk day, not just an uncomfortable one. Strongly consider either an opening-time-only visit (through the gate and out again by 10:30–11:00) or swapping Friday for an indoor option entirely (Rynek Underground, Wawel Chambers, Collegium Maius, Natural History Museum) and moving the zoo to a cooler day if one shows up later in the forecast. Thursday's also shifted — a possible morning thunderstorm now, so the Old Town/Wawel morning could be interrupted; check the sky before you head out. Drought warning is still active regionwide. Sunscreen, hats, shade, and water constantly on any day above 30°C — heat exhaustion in toddlers can escalate fast and quietly.</p>
       </div>
     </div>
 
@@ -311,12 +344,12 @@
         <p>Wawel Hill has a real <strong>fire-breathing dragon statue</strong> (it breathes fire every few minutes). For a 3-year-old, this is basically magic.</p>
       </div>
       <div class="overview-card">
-        <h4>Weather in Late July</h4>
-        <p>Typically <strong>18–29°C</strong>, warm and sunny with long daylight (sunrise ~5:15, sunset ~20:45). Afternoon thunderstorms are possible — pack a light rain layer. Sunscreen and hats for the toddler, and a water bottle you refill often.</p>
+        <h4>Weather — actual forecast</h4>
+        <p>Checked 29 Jul, today: the heat wave got worse, not better — Friday is now forecast at 36°C with an official "dangerous for outdoor activities" flag. See the forecast strip and heat-wave note below. Long daylight throughout (sunrise ~5:15, sunset ~20:45).</p>
       </div>
       <div class="overview-card">
         <h4>Flights</h4>
-        <p><strong>SOF → KRK</strong> Wed 29 Jul, 11:45 · <strong>KRK → SOF</strong> Sun 2 Aug, 14:20. Both direct — no transfers with a toddler in tow.</p>
+        <p><strong>W6 4453</strong> SOF → KRK, Wed 29 Jul, 11:45 · <strong>W6 4454</strong> KRK → SOF, Sun 2 Aug, 14:20. Both direct — no transfers with a toddler in tow.</p>
       </div>
       <div class="overview-card">
         <h4>Compactness</h4>
@@ -397,23 +430,23 @@
         <div class="activity-emoji">✈️</div>
         <div class="activity-body">
           <div class="activity-name">Wed 29 Jul — Arrival</div>
-          <div class="activity-desc">Land early-mid afternoon (SOF departs 11:45, ~2hr flight, Poland is 1hr behind Bulgaria). Transfer, drop bags, no agenda. If everyone's up for it: a short first walk to the Market Square for dinner and a gentle introduction to the Rynek. If not, an early night is the better call — you've got 4 more days.</div>
+          <div class="activity-desc">Flight W6 4453, land early-mid afternoon (SOF departs 11:45, ~2hr flight, Poland is 1hr behind Bulgaria). Take the SKA1 airport train to Kraków Główny (~18–20 min, ~15–17 PLN/person, every 30 min), then it's a 10–15 min walk to Metropolis Old Town Apartments at 40B Krowoderska. Drop bags, no agenda. If everyone's up for it: a short walk down to the Market Square for dinner. If not, an early night is the better call — you've got 4 more days.</div>
         </div>
       </div>
 
       <div class="activity-card">
         <div class="activity-emoji">🏛</div>
         <div class="activity-body">
-          <div class="activity-name">Thu 30 Jul — Old Town</div>
-          <div class="activity-desc">Morning: Market Square, St. Mary's Basilica trumpet call, Cloth Hall market. Midday: back for nap. Afternoon: Planty park loop, playground stop. Evening: dinner in the Old Town.</div>
+          <div class="activity-name">Thu 30 Jul — Old Town &amp; Wawel</div>
+          <div class="activity-desc">Morning: Market Square, St. Mary's Basilica trumpet call, Cloth Hall market. Midday: back for nap. Afternoon: the 10-minute walk to Wawel Hill for the castle courtyard and the Dragon's Den — the fire-breathing dragon. Evening: dinner in the Old Town, or a Planty park loop first if there's energy left.</div>
         </div>
       </div>
 
       <div class="activity-card">
-        <div class="activity-emoji">🐉</div>
+        <div class="activity-emoji">🦁</div>
         <div class="activity-body">
-          <div class="activity-name">Fri 31 Jul — Wawel & Kazimierz</div>
-          <div class="activity-desc">Morning: Wawel Hill, Dragon's Den, the fire-breathing dragon. Riverside walk down to Kazimierz for lunch. Midday: nap/rest. Evening: Kazimierz café or Plac Nowy zapiekanka, slow wander through Szeroka Street.</div>
+          <div class="activity-name">Fri 31 Jul — Kraków Zoo &amp; Las Wolski</div>
+          <div class="activity-desc">Latest forecast: 36°C with an official "dangerous for outdoor activity" warning — check the morning of before committing to this plan. If you go: tram 18 to Salwator then bus 134 out to Las Wolski (~40 min each way), through the gate right at opening, out again by 10:30–11:00, straight back for a long indoor/AC break — no forest walk, no lingering. If the morning already feels brutal, swap the whole day for something indoor instead (Rynek Underground, Wawel Chambers, Collegium Maius) and look for a cooler day later in the trip to try the zoo again. Evening: dinner in Kazimierz if there's any energy left, or something easy near the hotel if not.</div>
         </div>
       </div>
 
@@ -421,7 +454,7 @@
         <div class="activity-emoji">🚆</div>
         <div class="activity-body">
           <div class="activity-name">Sat 1 Aug — The one day trip</div>
-          <div class="activity-desc">Pick exactly one from the Day Trips tab — Tyniec (easiest) or Wieliczka (if you want the salt mine and haven't done it as a rainy-day swap) are the best fit for a single toddler-paced excursion. Back in Kraków by early evening with energy left for a relaxed dinner.</div>
+          <div class="activity-desc">Pick exactly one from the Day Trips tab — Tyniec (easiest) or Wieliczka (if you want the salt mine and haven't done it as a rainy-day swap) are the best fit for a single toddler-paced excursion. Back in Kraków by early evening with energy left for a relaxed dinner, maybe in Kazimierz if you skipped it Friday.</div>
         </div>
       </div>
 
@@ -429,10 +462,18 @@
         <div class="activity-emoji">🧳</div>
         <div class="activity-body">
           <div class="activity-name">Sun 2 Aug — Departure</div>
-          <div class="activity-desc">Flight is 14:20, so mornings are tight but not rushed. A last obwarzanek and coffee near the Square, or anything left on the list from Day 2/3 that got skipped, then head to the airport by ~12:00.</div>
+          <div class="activity-desc">Flight W6 4454 is 14:20, so mornings are tight but not rushed. A last obwarzanek and coffee near the Square, or anything left on the list from earlier days that got skipped, then head to the airport by ~12:00.</div>
         </div>
       </div>
 
+    </div>
+
+    <div class="tip-box amber" style="margin-bottom:32px;">
+      <div class="tip-icon">⚖️</div>
+      <div class="tip-content">
+        <h4>One trade-off worth knowing</h4>
+        <p>Fitting the zoo in as its own day meant Kazimierz lost its dedicated daytime slot — it's now an evening/dinner option on Friday or Saturday instead of a full afternoon. If you'd rather Kazimierz keep real daytime hours, the cleanest fix is dropping the Saturday day trip and using that day for Kazimierz instead — just say the word and I'll rearrange again.</p>
+      </div>
     </div>
 
     <p class="section-title" style="margin-top:8px;">Book Ahead</p>
@@ -440,7 +481,7 @@
     <div class="overview-grid" style="margin-bottom:32px;">
       <div class="overview-card">
         <h4>Accommodation</h4>
-        <p>Not booked yet — do this first, everything else in this list is easier to plan once you know where you're staying.</p>
+        <p>Metropolis Old Town Apartments, 40B Krowoderska. If this isn't confirmed yet, lock it in first — add the booking reference and a phone number here once it is.</p>
       </div>
       <div class="overview-card">
         <h4>Wieliczka Salt Mine</h4>
@@ -532,7 +573,7 @@
     <div class="overview-grid">
       <div class="overview-card">
         <h4>Weather essentials</h4>
-        <p>Sunscreen and a hat for the toddler, a light rain layer for afternoon storms, refillable water bottles — you'll be out walking a lot in the heat.</p>
+        <p>Forecast (checked 29 Jul) shows 33°C Thursday and a flagged-dangerous 36°C Friday — see the forecast table in Overview. Sunscreen and a hat for the toddler, a light rain layer for Thursday morning and Sunday's storm chances, and refillable water bottles you top up constantly, not just when someone asks.</p>
       </div>
       <div class="overview-card">
         <h4>Stroller + carrier, both</h4>
@@ -1200,8 +1241,44 @@
 
   <!-- GETTING AROUND -->
   <div class="panel" id="panel-transport" role="tabpanel" aria-labelledby="tab-transport" tabindex="0">
-    <p class="section-title">Getting Around</p>
-    <p class="section-sub">Kraków's Old Town is almost entirely pedestrianised. You'll walk far more than you ride — and that's a good thing.</p>
+    <p class="section-title">From the Airport (KRK)</p>
+    <p class="section-sub">Kraków Airport (John Paul II, Balice) is about 11 km west of the centre. The SKA1 airport train is the real option here — Metropolis Old Town Apartments at 40B Krowoderska is a short walk from Kraków Główny station, so it lands you almost at the door for a fraction of any other cost.</p>
+
+    <div class="transport-grid" style="margin-bottom:8px;">
+
+      <div class="transport-card forest">
+        <div class="transport-icon">🚆</div>
+        <div class="transport-title">Airport train (SKA1)</div>
+        <div class="transport-desc">Direct regional train from the airport terminal to Kraków Główny, every 30 min. Platform is a short walk from arrivals via an overpass and escalator. From Kraków Główny it's roughly a 10–15 min walk (or one tram stop) to Krowoderska.</div>
+        <div class="transport-price">~18–20 min · ~15–17 PLN/person · buy at the platform machine or PKP app</div>
+      </div>
+
+      <div class="transport-card amber">
+        <div class="transport-icon">🚌</div>
+        <div class="transport-title">Airport bus (208 / 252)</div>
+        <div class="transport-desc">Public city buses from the airport into the centre. Cheaper than the train but slower, and more awkward with a stroller and luggage at busy times. Night bus 902 runs if you land late.</div>
+        <div class="transport-price">~35–45 min · ~5–6 PLN/person</div>
+      </div>
+
+      <div class="transport-card">
+        <div class="transport-icon">🚕</div>
+        <div class="transport-title">Taxi / Uber / Bolt</div>
+        <div class="transport-desc">Fallback only — for a late landing outside train hours, or if you're really overloaded. Otherwise skip it: the train is faster to Kraków Główny than a taxi is likely to be in traffic, and a fraction of the price.</div>
+        <div class="transport-price">~25 min · Uber/Bolt ~40–70 PLN · official taxi rank flat ~110 PLN</div>
+      </div>
+
+    </div>
+
+    <div class="tip-box forest" style="margin-bottom:32px;">
+      <div class="tip-icon">🧳</div>
+      <div class="tip-content">
+        <h4>What we'd actually do</h4>
+        <p>Take the SKA1 train both ways. It runs every 30 min, takes ~18–20 min to Kraków Główny, and from there it's a flat 10–15 min walk to Metropolis Old Town Apartments — no traffic, no surge pricing, and the platform is a short, clearly signed walk from arrivals. With a stroller, use the lift where the escalator says otherwise.</p>
+      </div>
+    </div>
+
+    <p class="section-title">Getting Around Kraków</p>
+    <p class="section-sub">Once you're settled in, the Old Town is almost entirely pedestrianised. You'll walk far more than you ride — and that's a good thing.</p>
 
     <div class="transport-grid">
 
@@ -1264,6 +1341,34 @@
 
   </div>
 
+  <!-- MAP -->
+  <div class="panel" id="panel-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0">
+    <p class="section-title">Everything on a Map</p>
+    <p class="section-sub">Every sight, park, day trip, and rainy-day option from this guide, plus the recommended area to stay. Toggle categories on and off, tap a pin for details.</p>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border-strong);background:var(--white);box-shadow:var(--shadow-xs);cursor:pointer;">
+        <input type="checkbox" checked onchange="toggleMapLayer('sights', this.checked)"> 🏛 Sights
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border-strong);background:var(--white);box-shadow:var(--shadow-xs);cursor:pointer;">
+        <input type="checkbox" checked onchange="toggleMapLayer('parks', this.checked)"> 🌿 Parks
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border-strong);background:var(--white);box-shadow:var(--shadow-xs);cursor:pointer;">
+        <input type="checkbox" checked onchange="toggleMapLayer('rainy', this.checked)"> 🌧 Rainy Day
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border-strong);background:var(--white);box-shadow:var(--shadow-xs);cursor:pointer;">
+        <input type="checkbox" checked onchange="toggleMapLayer('daytrips', this.checked)"> 🚆 Day Trips
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--border-strong);background:var(--white);box-shadow:var(--shadow-xs);cursor:pointer;">
+        <input type="checkbox" checked onchange="toggleMapLayer('stay', this.checked)"> ⭐ Your Stay
+      </label>
+    </div>
+
+    <div id="krakow-map" style="height:520px;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-md);border:1.5px solid var(--border);"></div>
+
+    <p class="section-sub" style="margin-top:10px;">Map tiles load from OpenStreetMap and need an internet connection. Day trips (Wieliczka, Tyniec, Niepołomice, Ojców) sit far outside the city — zoom out to see them. Pin locations are approximate.</p>
+  </div>
+
 </div>
 
 <div style="background:var(--purple-deep);color:rgba(255,255,255,0.5);text-align:center;padding:28px 20px;font-size:12px;letter-spacing:0.3px;">
@@ -1271,7 +1376,7 @@
 </div>
 
 <script>
-  const TABS = ['overview','itinerary','activities','daytrips','parks','rainy','food','transport'];
+  const TABS = ['overview','itinerary','activities','daytrips','parks','rainy','food','transport','map'];
 
   function showTab(id) {
     TABS.forEach(t => {
@@ -1285,6 +1390,10 @@
         tab.tabIndex = isActive ? 0 : -1;
       }
     });
+    if (id === 'map') {
+      // Leaflet needs the container visible to measure size — init/resize just after the panel shows
+      setTimeout(initKrakowMap, 30);
+    }
   }
 
   // Keyboard navigation between tabs — Left/Right/Home/End, per WAI-ARIA tabs pattern
@@ -1314,6 +1423,83 @@
     document.querySelectorAll('#activity-list .activity-card').forEach(card => {
       card.style.display = (tag==='all' || (card.dataset.tags||'').includes(tag)) ? '' : 'none';
     });
+  }
+
+  // ── MAP TAB ──────────────────────────────────────────────────────────────
+  let krakowMap = null;
+  let krakowLayers = null;
+
+  function pinIcon(emoji) {
+    return L.divIcon({
+      html: '<div style="font-size:22px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));">' + emoji + '</div>',
+      className: '',
+      iconSize: [26, 26],
+      iconAnchor: [13, 13]
+    });
+  }
+
+  function addPin(layer, lat, lng, emoji, title, desc) {
+    L.marker([lat, lng], { icon: pinIcon(emoji) })
+      .bindPopup('<strong>' + title + '</strong><br>' + desc)
+      .addTo(layer);
+  }
+
+  function initKrakowMap() {
+    if (krakowMap) { krakowMap.invalidateSize(); return; }
+    if (typeof L === 'undefined') { setTimeout(initKrakowMap, 150); return; } // Leaflet still loading
+
+    krakowMap = L.map('krakow-map', { scrollWheelZoom: false }).setView([50.045, 19.960], 11);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 18,
+      subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(krakowMap);
+
+    const sightsLayer   = L.layerGroup().addTo(krakowMap);
+    const parksLayer    = L.layerGroup().addTo(krakowMap);
+    const rainyLayer    = L.layerGroup().addTo(krakowMap);
+    const dayTripsLayer = L.layerGroup().addTo(krakowMap);
+    const stayLayer     = L.layerGroup().addTo(krakowMap);
+
+    // Sights
+    addPin(sightsLayer, 50.0617, 19.9373, '🏛', "Rynek Główny, Cloth Hall &amp; St. Mary's Basilica", "Old Town's central square — start here. Rynek Underground Museum is beneath the Cloth Hall.");
+    addPin(sightsLayer, 50.0650, 19.9387, '🏯', "Florian's Gate &amp; Barbican", "The surviving medieval gate and fortress, 5 min walk from the square.");
+    addPin(sightsLayer, 50.0544, 19.9354, '🐉', "Wawel Hill &amp; Dragon's Den", "Royal castle, courtyard, and the fire-breathing dragon statue.");
+    addPin(sightsLayer, 50.0613, 19.9337, '🎓', 'Collegium Maius', "Poland's oldest university building — clock figures perform on the hour.");
+    addPin(sightsLayer, 50.0478, 19.9608, '🏭', "Schindler's Factory Museum", 'WWII history museum — best for adults during a nap.');
+    addPin(sightsLayer, 50.0453, 19.9075, '⛰', 'Kościuszko Mound', 'Climb for a 360° panorama over the city.');
+    addPin(sightsLayer, 50.0736, 19.8892, '🦁', 'Kraków Zoo &amp; Las Wolski Forest', 'Zoo set inside a large forest park, tram + bus from centre.');
+    addPin(sightsLayer, 50.0491, 19.9453, '🕍', 'Kazimierz', 'Old Jewish quarter — cafés, food, Szeroka Street.');
+
+    // Parks & Play
+    addPin(parksLayer, 50.0613, 19.9133, '🌾', 'Błonia Meadow &amp; Jordan Park', 'Open grass for running plus a proper playground.');
+    addPin(parksLayer, 50.0510, 19.9385, '🌊', 'Vistula Riverbank', 'Flat stroller walk from Wawel toward Kazimierz — duck spotting.');
+    addPin(parksLayer, 50.0578, 19.9468, '🌷', 'Botanical Garden', 'Ponds, greenhouse, quiet wide paths.');
+    L.circle([50.0617, 19.9373], { radius: 550, color: '#5C8C5A', weight: 2, dashArray: '6 5', fill: false })
+      .bindPopup('<strong>Planty Park Ring</strong><br>Green belt circling the whole Old Town — full loop ≈ 40 min.')
+      .addTo(parksLayer);
+
+    // Rainy Day extras (not already pinned above)
+    addPin(rainyLayer, 50.0595, 19.9362, '🦕', 'Natural History Museum', 'Dinosaurs and fossils — compact, about 1.5 hrs.');
+    addPin(rainyLayer, 50.0678, 19.9298, '🎭', 'Groteska Puppet Theatre', "Kraków's beloved puppet theatre for young children.");
+
+    // Day Trips
+    addPin(dayTripsLayer, 49.9850, 20.0567, '⛏', 'Wieliczka Salt Mine', 'UNESCO underground salt mine — bus 304, ~30 min.');
+    addPin(dayTripsLayer, 50.0027, 19.8256, '⛪', 'Tyniec Benedictine Abbey', 'Cliffside monastery — boat cruise or bus 112.');
+    addPin(dayTripsLayer, 50.0447, 20.2194, '🦬', 'Niepołomice Castle &amp; Bison Reserve', 'Royal castle plus a European bison reserve, direct bus.');
+    addPin(dayTripsLayer, 50.2350, 19.8220, '🏰', 'Ojców National Park &amp; Pieskowa Skała', 'Limestone gorge and a fairy-tale Renaissance castle.');
+
+    // Recommended stay
+    addPin(stayLayer, 50.0700, 19.9345, '⭐', 'Metropolis Old Town Apartments', '40B Krowoderska — northern edge of the Old Town, near Nowy Kleparz. Roughly 15–18 min walk to Rynek, close to Kraków Główny for the SKA1 airport train and day trips. Pin location is approximate.');
+
+    krakowLayers = { sights: sightsLayer, parks: parksLayer, rainy: rainyLayer, daytrips: dayTripsLayer, stay: stayLayer };
+  }
+
+  function toggleMapLayer(name, show) {
+    if (!krakowMap || !krakowLayers || !krakowLayers[name]) return;
+    if (show) krakowMap.addLayer(krakowLayers[name]);
+    else krakowMap.removeLayer(krakowLayers[name]);
   }
 </script>
 </body>
